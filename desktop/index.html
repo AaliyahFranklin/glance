@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Dashboard</title>
+    <link rel=" stylesheet" href="home.css">
+    <link rel="stylesheet" href="todo.css">
+    <link rel="stylesheet" href="todayInfo.css">
+    <link rel="stylesheet" href="smiski.css">
+    <link rel="stylesheet" href="calendar.css">
+    <script src="https://kit.fontawesome.com/b135c336b7.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="todoContainer">
+      <div class="TitleContainers">
+        <h1 class="Titles">Tasks</h1>
+      </div>
+      <div id="listContainer"></div>
+      <div id="inputContainer">
+        <input type="text" id="textBox">
+        <button id ="addBtn">+</button>
+      </div>
+    <div id ="calendarContainer">
+      <div id ="todayContainer">
+        <div class="TitleContainers">
+         <h1 class="Titles">Today</h1>
+        <div id="todayList"></div>
+      </div>
+      <div id="upcomingContainer">
+        <div class="TitleContainers">
+           <h1 class="Titles">Tomorrow</h1>
+        </div>
+        <div id="upcomingList"></div>
+      </div>
+    </div>
+    <script type="module" src="./config/config.js"></script>
+    <script type="module" src="./config/supabaseClient.js"></script>
+    <script type="module" src="./static/js/todo.js"></script>
+    <script src="./static/js/calendar.js"></script>
+  </body>
+</html>
