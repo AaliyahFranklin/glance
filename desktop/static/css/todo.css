@@ -1,18 +1,14 @@
 
 #todoContainer{
-    position: fixed;
-    left:2%;
-    height:90%;
-    width:30%;
-    top:5%;
+    min-height:45%;
+    width: 95%;
     display: flex;
     align-items: center;
     flex-direction: column;
     border:solid var(--border-color);
     color:var(--text-color);
-    border-radius: 30px;
+    border-radius: 10px;
     box-shadow: 3px 3px 10px var(--shadow-color);
-
 }
 #inputContainer{
    display: flex;
@@ -20,25 +16,25 @@
    margin-bottom: 3%;
    height:10%;
    width:90%;
-   background-color: var(--accent-color);
-   border:solid var(--border-color);
-   border-radius: 60px;
-   box-shadow: inset 5px 5px 10px var(--shadow-color);
-
+   background-color: #b08968;
+   
+   box-shadow: inset 2px 2px 5px var(--shadow-color);
+   border-radius: 10px;
 }
 #listContainer{
     height: 90%;
     width:90%;
     margin-bottom: 5%;
-    border:solid var(--bg-color);
-    border-radius: 60px;
+    border:solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--accent-color);
     box-shadow: inset 3px 3px 10px var(--shadow-color);
     overflow-y: auto;/* Adds vertical scrollbar only when needed */
 }
 #textBox{
     height:100%;
     width:100%;
-    border-radius: 15px;
+    border-radius: 10px;
     font-size: 20px;
     background-color: transparent;
     border:none;
@@ -77,21 +73,17 @@
     height:60%;
     font-size: 200%;
     margin-right: 3%;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     background: transparent;;
-    border:solid var(--border-color);
-    background-color: var(--bg-color);
+    border:none;
     color:var(--text-color);
-    border-radius: 30px;
-    box-shadow: -3px 3px 10px var(--shadow-color);
     user-select: none; 
-    -webkit-app-region: no drag;
-    
+    -webkit-app-region: no drag; 
 }
 #addBtn:hover{
-    background-color: rgb(174, 192, 192); 
-    border:solid rgb(174, 192, 192); 
-    
+    color: #235b43;  
 }
 .listItem{
  display:flex;

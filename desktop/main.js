@@ -3,12 +3,16 @@ const { createClient } = require('@supabase/supabase-js')
 const { google } = require('googleapis')
 const fs = require('fs')
 const path = require('path')
+const { factchecktools } = require('googleapis/build/src/apis/factchecktools')
 
 function getResourcePath(filename) {
   return app.isPackaged
     ? path.join(process.resourcesPath, filename)
     : path.join(__dirname, filename)
 }
+try {
+  require('electron-reloader')(module);
+} catch {}
 
 const credentials = JSON.parse(fs.readFileSync(getResourcePath('./config/credentials.json')))
 const { client_id, client_secret, redirect_uris } = credentials.installed
@@ -86,12 +90,18 @@ syncEventsToSupabase()  // also run once on startup
 
 function createWindow() {
   const primaryDisplay = screen.getPrimaryDisplay();
-  const {height} = primaryDisplay.workArea;
+  const {x,y,width,height} = primaryDisplay.workArea;
+  const sidebarWidth = 300;
 
   const win = new BrowserWindow({
-    width: 300,
+    x: x + width - sidebarWidth,
+    y:y,
+    width: sidebarWidth,
     height: height,
     frame: false,
+    moveable:false, //prevents it from being dragged
+    resizable:false, //keeps sidebar width locked
+    alwaysOnTop:false, //keeps it visible over other apps
     fullscreen: false,
     icon: path.join(__dirname, 'icon.ico'),
     webPreferences: {

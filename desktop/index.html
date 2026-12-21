@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Dashboard</title>
-    <link rel=" stylesheet" href="home.css">
-    <link rel="stylesheet" href="todo.css">
-    <link rel="stylesheet" href="todayInfo.css">
-    <link rel="stylesheet" href="smiski.css">
-    <link rel="stylesheet" href="calendar.css">
+    <link rel=" stylesheet" href="./static/css/home.css">
+    <link rel="stylesheet" href="./static/css/todo.css">
+    <link rel="stylesheet" href="./static/css/calendar.css">
     <script src="https://kit.fontawesome.com/b135c336b7.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +15,7 @@
   </head>
   <body>
     <div id="todoContainer">
-      <div class="TitleContainers">
+      <div class="TitleContainer">
         <h1 class="Titles">Tasks</h1>
       </div>
       <div id="listContainer"></div>
@@ -25,14 +23,16 @@
         <input type="text" id="textBox">
         <button id ="addBtn">+</button>
       </div>
+    </div>
     <div id ="calendarContainer">
       <div id ="todayContainer">
-        <div class="TitleContainers">
-         <h1 class="Titles">Today</h1>
+        <div class="TitleContainer">
+          <h1 class="Titles">Today</h1>
+        </div>
         <div id="todayList"></div>
       </div>
       <div id="upcomingContainer">
-        <div class="TitleContainers">
+        <div class="TitleContainer">
            <h1 class="Titles">Tomorrow</h1>
         </div>
         <div id="upcomingList"></div>

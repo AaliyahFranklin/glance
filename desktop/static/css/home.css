@@ -1,17 +1,28 @@
+/*brown pallete light to dark
+ede0d4
+e6ccb2
+ddb892
+b08968
+9c6644
+7f5539
+*/
 :root{
-  --bg-color: white;
-  --border-color: white;
-  --shadow-color:rgba(124, 119, 119, 0.63);
+  --bg-color: #9c6644;
+  --border-color: #7f5539;
+  --shadow-color:rgba(47, 44, 44, 0.63);
   --text-color: black;
-  --accent-color: rgb(214, 232, 232);
-  visibility: hidden;
+  --accent-color: #7f5539;
 }
 body{
+    height: 100vh;
     background: var(--bg-color);
     font-family: "Ubuntu Sans Mono", monospace;
     display: flex;
-    flex-direction: row;
-    gap:10%;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    gap:1%;
+    margin:0;
 }
 body.dark-mode{
   --bg-color: rgb(42, 45, 54);
@@ -27,13 +38,14 @@ body.dark-mode{
   -webkit-user-select: none;
 }
 
-.TitleContainers{
+.TitleContainer{
     display:flex;
-    justify-content: center;
+    justify-content: left;
 }
 .Titles{
-    font-size:30px;
+    font-size:20px;
     margin: 0;
     color:var(--text-color);
     user-select: none; /* Prevents user from selecting the text */
+    
 }
