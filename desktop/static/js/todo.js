@@ -56,6 +56,9 @@ async function displayList()
     //create the new todo
     const listItem = document.createElement('div');
     listItem.className ="listItem"
+    const textSpan = document.createElement('span') //inline text
+    textSpan.className = 'text'
+    textSpan.textContent = todo.text
 
     //complete btn
     const completedBtn = document.createElement('button')
@@ -74,7 +77,7 @@ async function displayList()
     if(todo.completed == true)
     {
       completedBtn.style.backgroundColor ='rgb(130, 207, 170)'
-      listItem.style.textDecoration='line-through'
+      textSpan.style.textDecoration = 'line-through'
     }
     
 
@@ -91,12 +94,6 @@ async function displayList()
         .eq('id', todo.id)
       displayList()
     })
-
-
-   
-    const textSpan = document.createElement('span') //inline text
-    textSpan.className = 'text'
-    textSpan.textContent = todo.text
 
     listItem.appendChild(completedBtn)
     listItem.appendChild(textSpan)

@@ -58,10 +58,13 @@ body {
   padding: 16px 16px 12px;
   border-bottom: 1px solid var(--border);
   display: flex;
-  gap:80%;
+  flex-direction: row;
+  gap: 65%;
 }
 
-.sidebar-date {
+.sidebar-title {
+  display: flex;
+  flex-direction: column;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -88,4 +91,12 @@ body {
   border:none;
   background-color: transparent;
   color:black;
+}
+#date{
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
 }

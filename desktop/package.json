@@ -6,25 +6,26 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-     "build": "electron-builder"
+    "build": "electron-builder"
   },
   "build": {
-  "win": {
-    "icon": "icon.ico"
-  },
-  "files": [
-    "**/*",
-    "!node_modules/electron-builder"
-  ],
-  "extraResources": [
-    "./config/credentials.json",
-    ".config/token.json",
-    "./config/mainConfig.js"
-  ]
+    "win": {
+      "icon": "icon.ico"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/electron-builder"
+    ],
+    "extraResources": [
+      "./config/credentials.json",
+      ".config/token.json",
+      "./config/mainConfig.js"
+    ]
   },
   "devDependencies": {
     "electron": "^43.1.0",
-    "electron-builder": "^26.15.3"
+    "electron-builder": "^26.15.3",
+    "electron-reloader": "^2.0.0"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",

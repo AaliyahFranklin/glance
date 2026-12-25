@@ -10,7 +10,7 @@ function changeTheme(){
     }
     else{
       sidebar.setAttribute("data-theme", 'light');
-      toggleBtn.setAttribute("style", "color: black")
+      toggleBtn.setAttribute("style", "color:")
     }
  });
 }
