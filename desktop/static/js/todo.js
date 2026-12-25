@@ -10,12 +10,16 @@ class Todo{
     
 }
 
-
-let todoList =[] 
+let todoList = [] 
 const listContainer = document.getElementById('listContainer')
 const addButton = document.getElementById('addBtn')
 addButton.addEventListener('click',()=>{addTodo()})
-
+const textBox = document.getElementById('textBox')
+textBox.addEventListener('keydown',(event)=>{
+  if(event.key === 'Enter'){
+    addTodo()
+  }
+})
 
 async function addTodo()
 {
@@ -23,7 +27,7 @@ async function addTodo()
     const text = textBox.value
     textBox.value = " " //make the text box empty
 
-    const { error } = await supabase
+    const {error} = await supabase
     .from('Todos')
     .insert({text: text, completed: false})
 

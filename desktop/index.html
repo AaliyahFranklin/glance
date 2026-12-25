@@ -1,46 +1,57 @@
 <!DOCTYPE html>
+
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Dashboard</title>
-    <link rel=" stylesheet" href="./static/css/home.css">
-    <link rel="stylesheet" href="./static/css/todo.css">
-    <link rel="stylesheet" href="./static/css/calendar.css">
-    <script src="https://kit.fontawesome.com/b135c336b7.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="todoContainer">
-      <div class="TitleContainer">
-        <h1 class="Titles">Tasks</h1>
-      </div>
-      <div id="listContainer"></div>
-      <div id="inputContainer">
-        <input type="text" id="textBox">
-        <button id ="addBtn">+</button>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="./static/css/home.css" />
+  <link rel="stylesheet" href="./static/css/calendar.css" />
+  <link rel="stylesheet" href="./static/css/todo.css" />
+</head>
+<body>
+  <aside class="sidebar" data-theme="light">
+    <header class="sidebar-header">
+      <span class="sidebar-date">Today</span>
+      <button id="theme-toggle" type="button">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+      </button>
+    </header>
+
+    <div class="sidebar-scroll">
+      <section class="events-section" aria-label="Calendar Events">
+        <h2 class="section-label">Today</h2>
+        <div id="todayList" class="events-list"></div>
+
+        <h2 class="section-label upcoming-label">Tomorrow</h2>
+        <div id="upcomingList" class="events-list"></div>
+      </section>
+
+      <section class="todo-section" aria-label="Tasks">
+        <h2 class="section-label">Tasks</h2>
+        <div id="listContainer"></div>
+      </section>
     </div>
-    <div id ="calendarContainer">
-      <div id ="todayContainer">
-        <div class="TitleContainer">
-          <h1 class="Titles">Today</h1>
-        </div>
-        <div id="todayList"></div>
-      </div>
-      <div id="upcomingContainer">
-        <div class="TitleContainer">
-           <h1 class="Titles">Tomorrow</h1>
-        </div>
-        <div id="upcomingList"></div>
-      </div>
+
+    <div class="todo-quick-add">
+      <input
+        type="text"
+        id="textBox"
+        placeholder="Add task..."
+      />
+      <button id="addBtn" type="button">
+        <i class="fa-solid fa-plus"></i>
+      </button>
     </div>
-    <script type="module" src="./config/config.js"></script>
-    <script type="module" src="./config/supabaseClient.js"></script>
-    <script type="module" src="./static/js/todo.js"></script>
-    <script src="./static/js/calendar.js"></script>
-  </body>
+  </aside>
+
+  <script type="module" src="./static/js/todo.js"></script>
+  <script src="./static/js/calendar.js"></script>
+  <script src="./static/js/home.js"></script>
+</body>
 </html>

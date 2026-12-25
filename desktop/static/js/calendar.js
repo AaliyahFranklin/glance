@@ -1,7 +1,6 @@
 
 async function getCalendarEvents() {
   const events = await window.electronAPI.getCalendarEvents();
-  console.log('raw events:', events)  // <- temporary
   displayEvents(events)
 }
 
@@ -77,7 +76,7 @@ function displayEvents(events) {
     }   
     const starIcon = document.createElement('i')
     starIcon.classList.add("fa-solid", "fa-star")
-    eventItem.appendChild(starIcon)
+    eventItem.prepend(starIcon)
   })
 }
 

@@ -1,106 +1,141 @@
+.todo-section {
+  display: flex;
+  flex-direction: column;
+}
 
-#todoContainer{
-    min-height:45%;
-    width: 95%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    border:solid var(--border-color);
-    color:var(--text-color);
-    border-radius: 10px;
-    box-shadow: 3px 3px 10px var(--shadow-color);
+#listContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-#inputContainer{
-   display: flex;
-   align-items: center;
-   margin-bottom: 3%;
-   height:10%;
-   width:90%;
-   background-color: #b08968;
-   
-   box-shadow: inset 2px 2px 5px var(--shadow-color);
-   border-radius: 10px;
-}
-#listContainer{
-    height: 90%;
-    width:90%;
-    margin-bottom: 5%;
-    border:solid var(--border-color);
-    border-radius: 10px;
-    background-color: var(--accent-color);
-    box-shadow: inset 3px 3px 10px var(--shadow-color);
-    overflow-y: auto;/* Adds vertical scrollbar only when needed */
-}
-#textBox{
-    height:100%;
-    width:100%;
-    border-radius: 10px;
-    font-size: 20px;
-    background-color: transparent;
-    border:none;
-    outline:none;
-}
-.completedBtn{
-    display: flex;
-    border-radius: 15px;
-    width:25px;
-    height:25px;
-    font-size: 10px;
-    align-items: center;
-    background: transparent;
-    -webkit-app-region: no drag;
-    
-}
-.completedBtn:hover{
-    background-color: rgb(130, 207, 170);
-}
-.deleteBtn{    
-    opacity: 0;
-    border:none;
-    width:10%;
-    height:10%;
-    font-size: 125%;
-    align-items: center;
-    background: transparent;
-    -webkit-app-region: no drag;
-}
-.fa-trash{
-    color:rgb(237, 124, 124);
 
+#listContainer:empty::after {
+  content: "No tasks yet";
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 4px 2px;
 }
-#addBtn{
-    width:10%;
-    height:60%;
-    font-size: 200%;
-    margin-right: 3%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;;
-    border:none;
-    color:var(--text-color);
-    user-select: none; 
-    -webkit-app-region: no drag; 
-}
-#addBtn:hover{
-    color: #235b43;  
-}
-.listItem{
- display:flex;
- flex-direction: row;
- align-items: center;
- gap:5%;
- margin:3%;
- border:solid var(--border-color);
- border-radius: 30px; 
- box-shadow: 5px 5px 10px var(--shadow-color);
- text-decoration: none;
 
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: var(--radius);
+  transition: background 0.15s ease;
 }
-.text{
-    flex-grow: 1;
+
+.listItem:hover {
+  background: var(--surface-hover);
 }
-.listItem:hover .deleteBtn{
-   opacity: 1;
-    
+
+/* Complete button (styled as a circular checkbox) */
+.completedBtn {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.completedBtn:hover {
+  border-color: var(--accent);
+  color: var(--text-muted);
+}
+
+/* Show the checkmark clearly when todo.js sets the inline background color */
+.completedBtn[style*="background"] {
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.listItem .text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  color: var(--text);
+}
+
+/* Fade text when todo.js applies line-through */
+.listItem[style*="line-through"] .text {
+  opacity: 0.5;
+}
+
+/* Delete button (hidden until row hover to keep the sidebar clean) */
+.deleteBtn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.listItem:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: var(--danger);
+}
+
+/* Pinned quick-add footer */
+.todo-quick-add {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#textBox {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#textBox::placeholder {
+  color: var(--text-muted);
+}
+
+#textBox:focus {
+  border-color: var(--accent);
+}
+
+#addBtn {
+  flex-shrink: 0;
+  width: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+}
+
+#addBtn:hover {
+  opacity: 0.88;
 }

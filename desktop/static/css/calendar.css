@@ -1,58 +1,141 @@
-#calendarContainer{
-    min-height:53%;
-    width:95%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    color:var(--text-color);
-    border-radius: 10px;
-    gap:1%;
-}
-#todayContainer{
-    flex-direction: column;
-    justify-items: center;
-    height:50%;
-    width:100%;
-    border:solid var(--border-color);
-    border-radius: 10px;
-    box-shadow: 3px 3px 10px var(--shadow-color);
-}
-#todayList{
-    flex-direction: column;
-    height:80%;
-    width:90%;
-    border-radius: 10px;
-    color:var(--text-color);
-    background-color: var(--accent-color);
-    box-shadow: inset 2px 2px 5px var(--shadow-color);
-}
-#upcomingContainer{
-    flex-direction: column;
-    justify-items: center;
-    height:50%;
-    width:100%;
-    border:solid var(--border-color);
-    border-radius: 10px;
-    box-shadow:  3px 3px 10px var(--shadow-color);
-    
-}
-#upcomingList{
-    flex-direction: column;
-    height:80%;
-    width:90%;
-    border-radius: 10px;
-    color:var(--text-color);
-    background-color: var(--accent-color);
-    border:  solid var(--border-color);
-    box-shadow: inset 2px 2px 5px var(--shadow-color);
-}
-.eventItem{
+.todo-section {
   display: flex;
-  margin:5%;
-  justify-content: flex-end;
-  flex-direction: row-reverse;
-  font-size: 20px;
+  flex-direction: column;
 }
-.fa-star{
-    color:#b08968;
+
+#listContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#listContainer:empty::after {
+  content: "No tasks yet";
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 4px 2px;
+}
+
+.eventItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: var(--radius);
+  transition: background 0.15s ease;
+}
+
+.eventItem:hover {
+  background: var(--surface-hover);
+}
+
+/* Complete button (styled as a circular checkbox) */
+.completedBtn {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.completedBtn:hover {
+  border-color: var(--accent);
+  color: var(--text-muted);
+}
+
+/* Show the checkmark clearly when todo.js sets the inline background color */
+.completedBtn[style*="background"] {
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.eventItem .text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  color: var(--text);
+}
+
+/* Fade text when todo.js applies line-through */
+.eventItem[style*="line-through"] .text {
+  opacity: 0.5;
+}
+
+/* Delete button (hidden until row hover to keep the sidebar clean) */
+.deleteBtn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.eventItem:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: var(--danger);
+}
+
+/* Pinned quick-add footer */
+.todo-quick-add {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#textBox {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#textBox::placeholder {
+  color: var(--text-muted);
+}
+
+#textBox:focus {
+  border-color: var(--accent);
+}
+
+#addBtn {
+  flex-shrink: 0;
+  width: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+}
+
+#addBtn:hover {
+  opacity: 0.88;
 }
