@@ -1,4 +1,5 @@
-const { app, BrowserWindow, ipcMain, screen} = require('electron')
+const { app, BrowserWindow, ipcMain, screen, globalShortcut} = require('electron')
+
 const { createClient } = require('@supabase/supabase-js')
 const { google } = require('googleapis')
 const fs = require('fs')
@@ -101,9 +102,9 @@ function createWindow() {
     frame: false,
     moveable:false, //prevents it from being dragged
     resizable:false, //keeps sidebar width locked
-    alwaysOnTop:false, //keeps it visible over other apps
+    alwaysOnTop:true, //keeps it visible over other apps
     fullscreen: false,
-    icon: path.join(__dirname, 'icon.ico'),
+    icon: path.join(__dirname, 'glance-icon.ico'),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -112,10 +113,15 @@ function createWindow() {
   })
 
   win.loadFile('index.html')
+  //register 'Alt+ backtick" shortcut listener
+  const shortcut = globalShortcut.register('Alt+`', ()=>{
+    win.isVisible() ? win.minimize() : win.restore()
+  })
 }
 app.whenReady().then(() => {
   createWindow()
 })
 app.on('window-all-closed', () => {
+  globalShortcut.unregister('Alt+`')
   if (process.platform !== 'darwin') app.quit()
 })
