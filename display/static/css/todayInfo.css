@@ -1,0 +1,63 @@
+#todayInfoContainer{
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2%;
+    height:70%;
+    width:30%;
+    top:5%;
+    left:50%;
+    transform: translateX(-50%);
+    border:solid var(--border-color);
+    color:var(--text-color);
+    border-radius: 30px;
+    box-shadow: 3px 3px 10px var(--shadow-color);
+}
+#dateTimeContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top:5%;
+    height:35%;
+    width:90%;
+    border:solid var(--accent-color);
+    background-color: var(--accent-color);
+    border-radius: 60px;
+    box-shadow: 3px 3px 10px var(--shadow-color);
+}
+#time{
+    margin-top: 5%;
+    font-size: clamp(40px, 8vw, 120px);
+   
+}
+#date{
+    font-size: clamp(20px, 4vw, 60px);
+}
+#weatherContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height:55%;
+    width:90%;
+    gap:5%;
+    border:solid var(--border-color);
+    border-radius: 70px;
+    box-shadow: inset 3px 3px 10px var(--shadow-color);
+}
+.weatherIcon{  
+    margin: 0;  
+    height:45%;
+    max-width:45%;
+}
+.weatherDescription{
+    margin: 0;
+    font-size: 350%;
+    text-wrap-style: pretty;
+    text-align: center;
+    
+}
+.weatherTemp{
+    margin: 0;
+    font-size:350%
+}

@@ -1,7 +1,7 @@
 {
-  "name": "Dashboard",
+  "name": "glance",
   "version": "1.0.0",
-  "description": "Personal dashboard",
+  "description": "glance-desktop",
   "author": "Aaliyah Franklin",
   "main": "main.js",
   "scripts": {
@@ -10,7 +10,7 @@
   },
   "build": {
     "win": {
-      "icon": "icon.ico"
+      "icon": "glance-icon.ico"
     },
     "files": [
       "**/*",
@@ -18,7 +18,7 @@
     ],
     "extraResources": [
       "./config/credentials.json",
-      ".config/token.json",
+      "./config/token.json",
       "./config/mainConfig.js"
     ]
   },

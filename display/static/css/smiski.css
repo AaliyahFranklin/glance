@@ -1,0 +1,17 @@
+#smiskiContainer{
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    left:50%;
+    transform: translateX(-50%);
+    height:15%;
+    width:30%;
+    bottom:5%;
+    border:solid var(--border-color);
+    border-radius: 30px;
+    box-shadow: 3px 3px 10px var(--shadow-color);
+}
+img{
+    max-height:auto;
+    min-width: auto;
+}

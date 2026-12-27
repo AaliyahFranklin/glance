@@ -1,26 +1,23 @@
-#  Personal Dashboard
+# glance - desktop
 
-A desktop dashboard app that brings together the things I check every day — to-do list, clock, weather, and calendar — into one clean interface, with data synced across devices via a cloud database. 
-![Dashboard - light mode](screenshots/Dashboard-1.1-light.png)
+A desktop dashboard app that brings together daily essentials—to-do list, clock, weather, and calendar—into one clean interface, with data synced across devices via Supabase.
+
+![desktop - light mode](../screenshots/desktop-light.png)
 
 ## Features
 
-- **To-Do List** — add, delete, and complete tasks
-- **Live Clock** — always up to date
-- **Weather** — auto-refreshing current conditions via OpenWeatherMap
-- **Calendar** — Google Calendar integration via OAuth, synced through an IPC bridge to the renderer process
-- **Automatic Dark Mode** — switches based on time of day using CSS variables
-- **Cross-Device Sync** — to-dos and calendar events sync to Supabase every 30 minutes, so other devices can read the same data
-- **Packaged Installer** — built and packaged for Windows using electron-builder
+- **To-Do List** — add, complete, and delete tasks (with Enter-key quick add)
+- **Calendar** — Google Calendar integration via OAuth, exposed to the renderer over an IPC bridge
+- **Theme Support** — Warm Paper light and dark modes toggled via `data-theme`
+- **Quick Glance Shortcut** — Alt + ` one handed shortcut minimizes/restores the window for fast checks
+- **Cross-Device Sync** — tasks and calendar events sync to Supabase every 30 minutes
+- **Packaged Installer** — built and packaged for Windows with `electron-builder`
 
-![Dashboard - dark mode](screenshots/Dashboard-1.1-dark.png)
+![desktop - dark mode](../screenshots/desktop-dark.png)
 
 ## Tech Stack
 
-- **Frontend/App Shell:** Electron, JavaScript, HTML/CSS
-- **Backend/Sync:** Supabase (PostgreSQL)
-- **APIs:** Google Calendar API (OAuth2), OpenWeatherMap API
-- **Packaging:** electron-builder
-
-
-
+- **App Shell & UI:** Electron, JavaScript, HTML, modular CSS (`home.css`, `events.css`, `todo.css`)
+- **Database & Sync:** Supabase (PostgreSQL)
+- **APIs:** Google Calendar API (OAuth 2.0)
+- **Packaging:** `electron-builder`

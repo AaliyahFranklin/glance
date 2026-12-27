@@ -39,6 +39,7 @@ body {
   background: var(--bg);
   min-height: 100vh;
   display: flex;
+  
 }
 
 .sidebar {

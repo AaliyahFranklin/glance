@@ -81,4 +81,4 @@ function displayEvents(events) {
 }
 
 getCalendarEvents();
-setInterval(getCalendarEvents, 1800000);  // refresh every 30 min, same as weather
+setInterval(getCalendarEvents, 1800000);  // refresh every 30 min

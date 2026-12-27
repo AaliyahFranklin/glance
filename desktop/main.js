@@ -100,7 +100,7 @@ function createWindow() {
     width: sidebarWidth,
     height: height,
     frame: false,
-    moveable:false, //prevents it from being dragged
+    moveable:true, //prevents it from being dragged
     resizable:false, //keeps sidebar width locked
     alwaysOnTop:true, //keeps it visible over other apps
     fullscreen: false,

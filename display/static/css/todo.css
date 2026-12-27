@@ -1,0 +1,57 @@
+
+#todoContainer{
+    position: fixed;
+    left:2%;
+    height:90%;
+    width:30%;
+    top:5%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border:solid var(--border-color);
+    color:var(--text-color);
+    border-radius: 30px;
+    box-shadow: 3px 3px 10px var(--shadow-color);
+
+}
+
+#listContainer{
+    height: 90%;
+    width:90%;
+    margin-bottom: 5%;
+    border:solid var(--bg-color);
+    border-radius: 40px;
+    box-shadow: inset 3px 3px 10px var(--shadow-color);
+    overflow-y: auto;/* Adds vertical scrollbar only when needed */
+}
+
+.completedBtn{
+    display: flex;
+    border-radius: 15px;
+    width:25px;
+    height:25px;
+    font-size: 10px;
+    align-items: center;
+    background: transparent;
+    
+}
+
+.listItem{
+ display:flex;
+ flex-direction: row;
+ align-items: center;
+ gap:5%;
+ margin:3%;
+ border:solid var(--border-color);
+ border-radius: 30px; 
+ box-shadow: 5px 5px 10px var(--shadow-color);
+ text-decoration: none;
+
+}
+.text{
+    flex-grow: 1;
+}
+.listItem:hover .deleteBtn{
+   opacity: 1;
+    
+}

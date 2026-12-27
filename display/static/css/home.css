@@ -1,0 +1,34 @@
+:root{
+  --bg-color: #F7F6F3;
+  --border-color: #EAE8E3;
+  --shadow-color:rgba(124, 119, 119, 0.63);
+  --text-color: #171715;
+  --accent-color: #6B5E53;
+}
+body{
+    background: var(--bg-color);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: row;
+    gap:10%;
+}
+body.dark-mode{
+  --bg-color: #191816;
+  --border-color:#171715;
+  --shadow-color:rgb(13, 13, 13);
+  --text-color:  #ECEAE4;
+  --accent-color: #0a0a09;
+}
+.TitleContainers{
+    display:flex;
+    justify-content: center;
+}
+.Titles{
+    font-size:30px;
+    margin: 0;
+    color:var(--text-color);
+    user-select: none; /* Prevents user from selecting the text */
+}
+* {
+  cursor: none;
+}
