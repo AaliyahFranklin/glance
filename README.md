@@ -9,8 +9,8 @@ One dashboard, two devices. Tasks live in a Supabase database and calendar event
 
 ## The Devices
 
-- **Desktop** Sidebar with tasks, today's calendar events, and date toggled by a keyboard shortcut | Electron, JavaScript, Google Calendar API 
-- **Display** View-only shelf monitor with tasks, events, weather, time, and date | Raspberry Pi, JavaScript web app in Chromium 
+- **Desktop**: Sidebar with tasks, today's calendar events, and date toggled by a keyboard shortcut | Electron, JavaScript, Google Calendar API 
+- **Display**: View-only shelf monitor with tasks, events, weather, time, and date | Raspberry Pi, JavaScript web app in Chromium 
 
 ## Why I Built It
 
