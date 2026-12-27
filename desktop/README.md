@@ -6,9 +6,9 @@ A desktop dashboard app that brings together daily essentials—to-do list, cloc
 
 ## Features
 
-- **To-Do List** — add, complete, and delete tasks (with Enter-key quick add)
+- **To-Do List** — add, complete, and delete tasks
 - **Calendar** — Google Calendar integration via OAuth, exposed to the renderer over an IPC bridge
-- **Theme Support** — Warm Paper light and dark modes toggled via `data-theme`
+- **Theme Support** — light and dark modes can be toggled
 - **Quick Glance Shortcut** — Alt + ` one handed shortcut minimizes/restores the window for fast checks
 - **Cross-Device Sync** — tasks and calendar events sync to Supabase every 30 minutes
 - **Packaged Installer** — built and packaged for Windows with `electron-builder`
