@@ -14,7 +14,7 @@ One dashboard, two devices. Tasks live in a Supabase database and calendar event
 
 ## Why I Built It
 
-As a university student with ADHD, keeping track of my tasks and calendar across two separate phone apps was a recipe for distraction. I wanted one place to see what I needed at a glance, then get back to work. Both devices are built around that.
+As a student who gets distracted easily, keeping track of my tasks and calendar across two separate phone apps was a recipe for distraction. I wanted one place to see what I needed at a glance, then get back to work. Both devices are built around that.
 
 **Desktop sidebar**
 - **Minimal on purpose.** Too much visual clutter makes things harder for me to find, so it only shows today's calendar events and my tasks.
